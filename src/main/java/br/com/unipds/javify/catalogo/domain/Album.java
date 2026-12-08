@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import org.springframework.boot.context.properties.bind.Name;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.List;
 
@@ -21,6 +22,7 @@ public record Album (
 
                      @NotNull(message = "O ano de lançamento é obrigatório.")
                      @Min(value = 1900, message = "O ano de lançamento deve ser maior que 1900.")
+                     @Field("ano_lancamento")
                      Integer anoLancamento,
 
                      @NotBlank(message = "O gênero musical é obrigatório.")
