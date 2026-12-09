@@ -42,3 +42,18 @@ db.albuns.insertOne({
 ```shell
 db.albuns.find({"ano_lancamento": 1990})
 ```
+
+- Query filtrando com regex
+```shell
+db.albuns.find({"titulo":{"$regex": ".*teste.*", "$options":"i"}})
+```
+
+- Criação de índex/índice
+```shell
+db.albuns.createIndex({"titulo":1})
+```
+
+- Visualizar índices criados
+```shell
+db.albuns.getIndexes()
+```
