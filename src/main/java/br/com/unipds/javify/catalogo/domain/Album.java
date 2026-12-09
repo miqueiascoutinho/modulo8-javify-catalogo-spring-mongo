@@ -1,15 +1,14 @@
 package br.com.unipds.javify.catalogo.domain;
 
-import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import org.springframework.boot.context.properties.bind.Name;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Document(collection = "albuns")
@@ -32,6 +31,6 @@ public record Album (
                      List<ArtistaParticipante> artistas,
 
                      @Valid
-                     List<Faixa> faixas) {
+                     List<Faixa> faixas) implements Serializable {
 
 }

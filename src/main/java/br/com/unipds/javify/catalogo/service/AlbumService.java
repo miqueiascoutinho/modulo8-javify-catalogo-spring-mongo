@@ -3,15 +3,17 @@ package br.com.unipds.javify.catalogo.service;
 import br.com.unipds.javify.catalogo.domain.Album;
 import br.com.unipds.javify.catalogo.exception.AlbumNaoEncontradoException;
 import br.com.unipds.javify.catalogo.repository.AlbumRepository;
-import org.springframework.data.domain.Example;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 public class AlbumService {
+
+    Logger log = LoggerFactory.getLogger(AlbumService.class);
 
     private AlbumRepository albumRepository;
 
@@ -20,7 +22,9 @@ public class AlbumService {
     }
 
 
+    @Cacheable(value = "albuns", key = "#pageable.pageNumber + '-' + #pageable.pageSize")
     public Page<Album> listarTodos(Pageable pageable) {
+        log.info("Buscando todos dos albums com os parâmetros: {}", pageable);
         return albumRepository.findAll(pageable);
     }
 
