@@ -18,5 +18,15 @@ services:
     ports:
       - "6379:6379"
 
+  cassandra:
+    image: cassandra:5
+    container_name: javify-cassandra
+    restart: always
+    ports:
+      - "9042:9042"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+
 volumes:
   mongo_data:
+  cassandra_data:
