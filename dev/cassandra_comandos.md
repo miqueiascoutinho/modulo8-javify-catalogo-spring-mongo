@@ -4,7 +4,7 @@
 ```shell
 docker exec -it javify-cassandra cqlsh
 ```
-
+---
 ## KEYSPACE
 Criação de Keyspace
 ```shell
@@ -26,7 +26,7 @@ Conexão no KEYSPACE
 ```shell
 use javify_analytics
 ```
-
+---
 ## Tabelas
 Criação de uma tabela
 ```shell
@@ -49,3 +49,22 @@ Visualizar detalhe da tabela
 ```shell
 DESCRIBE TABLE historico_reproducao
 ```
+---
+
+## Manipulação
+Insert 
+```shell
+INSERT INTO historico_reproducao (usuario_id, data_reproducao, faixa_id, nome_faixa) 
+VALUES (1, toTimestamp(now()), '55e21d2d54a42aab', 'Speak to me');
+```
+
+Consulta
+```shell
+SELECT * FROM historico_reproducao 
+```
+
+Deleção
+```shell
+DELETE FROM historico_reproducao WHERE usuario_id = 1 ;
+```
+>No cassandra não permitie realizar o Delete sem o WHERE 
